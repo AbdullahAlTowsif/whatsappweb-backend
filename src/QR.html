@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WhatsApp QR</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Scan QR Code</h2>
+
+    <img id="qr" width="300" />
+
+    <p id="status"></p>
+
+    <script>
+
+        const socket = io("http://localhost:5000");
+
+        socket.on("connect", () => {
+            console.log("Connected to server");
+        });
+
+        socket.on("qr", (qr) => {
+            document.getElementById("qr").src = qr;
+            document.getElementById("status").innerText = "Scan the QR with WhatsApp";
+        });
+
+        socket.on("ready", () => {
+            document.getElementById("status").innerText = "WhatsApp Connected ✅";
+            document.getElementById("qr").style.display = "none";
+        });
+
+        socket.on("disconnect", () => {
+            document.getElementById("status").innerText = "Socket disconnected";
+        });
+
+    </script>
+
+</body>
+
+</html>
