@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import rateLimit from "express-rate-limit";
 import errorMiddleware from "./middleware/error.middleware";
+import { messageRoutes } from "./routes/message.routes";
 
 const app = express();
 
@@ -12,6 +13,8 @@ const limiter = rateLimit({
 });
 
 app.use(limiter);
+
+app.use("/api/messages", messageRoutes);
 
 app.use(errorMiddleware);
 
